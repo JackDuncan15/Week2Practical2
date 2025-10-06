@@ -12,6 +12,7 @@ namespace Week2Practical2
             int shift = Convert.ToInt32(Console.ReadLine());
             Console.WriteLine("Number of words entered: {0}",CountWord(str));
             Console.WriteLine("Cipher text: {0}",Encrypt(str,shift));
+            Console.WriteLine("Plain Text: {0}",Decrypt(str,shift));
         }
 
         static int CountWord(string str)
@@ -30,6 +31,7 @@ namespace Week2Practical2
 
         static string Encrypt(string str,int NOR)
         {
+            str = str.ToUpper();
             str.ToCharArray();
             char[] ciphered = new char[str.Length];
             int pointer = 0;
@@ -39,7 +41,11 @@ namespace Week2Practical2
                 temp = item;
                 if((item >= 65 && item <= 90) || (item >= 97 && item <= 122))
                 {
-                    ciphered[pointer] = Convert.ToChar(((temp - 65) % 26) + 65);
+                    temp = Convert.ToChar(item - 65);
+                    temp = Convert.ToChar(temp % 26);
+                    temp = Convert.ToChar(temp + NOR);
+                    temp = Convert.ToChar(temp + 65);
+                    ciphered[pointer] = temp;
                 }
                 else
                 {
@@ -48,6 +54,32 @@ namespace Week2Practical2
                     pointer++;
             }
             return string.Concat(ciphered);
+        }
+        static string Decrypt(string str, int NOR)
+        {
+            str = str.ToUpper();
+            str.ToCharArray();
+            char[] Deciphered = new char[str.Length];
+            int pointer = 0;
+            char temp = ' ';
+            foreach (char item in str)
+            {
+                temp = item;
+                if ((item >= 65 && item <= 90) || (item >= 97 && item <= 122))
+                {
+                    temp = Convert.ToChar(item - 65);
+                    temp = Convert.ToChar(temp % 26);
+                    temp = Convert.ToChar(temp - NOR);
+                    temp = Convert.ToChar(temp + 65);
+                    Deciphered[pointer] = temp;
+                }
+                else
+                {
+                    Deciphered[pointer] = item;
+                }
+                pointer++;
+            }
+            return string.Concat(Deciphered);
         }
     }
 }
